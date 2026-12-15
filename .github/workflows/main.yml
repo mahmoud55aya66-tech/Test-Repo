@@ -14,10 +14,10 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Run Bash Linter
+      - name: Run Linter
         run: |
-          chmod +x ./uebung3/linter/linter.sh
-          ./uebung3/linter/linter.sh uebung3/NumberCalculator.java
+          chmod +x ./linter.sh
+          ./linter.sh uebung3/NumberCalculator.java
       - name: Set up JDK 21
         uses: actions/setup-java@v4
         with:
