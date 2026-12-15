@@ -1,0 +1,45 @@
+name: Holiday Countdown
+
+on:
+  push:
+    branches: [ "**" ]
+
+jobs:
+  countdown:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Calculate Holiday Countdown
+        env:
+          TZ: Europe/Berlin
+        run: |
+          python3 - <<'EOF'
+          from datetime import date, datetime
+
+          today = datetime.now().date()
+          xmas = date(today.year, 12, 24)
+          if today > xmas:
+              xmas = date(today.year + 1, 12, 24)
+
+          x = (xmas - today).days
+          weekday = today.weekday()  # 0 = Montag .. 6 = Sonntag
+
+          if weekday == 0:
+              msg = f":( Montag.... Aber nur noch {x} Tage bis Weihnachten!"
+          elif weekday == 1:
+              msg = f"Guten Morgen! Es sind noch {x} Tage übrig bis Weihnachten!"
+          elif weekday == 2:
+              msg = f"Halbzeit! Es sind noch {x} Tage übrig bis Weihnachten!"
+          elif weekday == 3:
+              msg = f"Die Woche ist nun fast geschafft! Und nur noch {x} Tage bis Weihnachten!"
+          elif weekday == 4:
+              msg = f"Deploy deine Arbeit und lass die CI/CD am Wochenende arbeiten! In nur {x} Tagen ist Weihnachten! :)"
+          else:
+              msg = f"Genieß besser das Wochenende statt zu committen! Und bald die Ferien, in {x} Tagen ist Weihnachten!"
+
+          print(f"Datum: {today.isoformat()}")
+          print(msg)
+          EOF
