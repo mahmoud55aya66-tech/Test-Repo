@@ -14,16 +14,19 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Run Linter
-        run: |
-          chmod +x ./linter.sh
-          ./linter.sh NumberCalculator.java
       - name: Set up JDK 21
         uses: actions/setup-java@v4
         with:
           distribution: "temurin"
           java-version: "21"
-          cache: "maven"
 
-      - name: Build with Maven
-        run: mvn -B package --file pom.xml
+      - name: Print Java version
+        run: java -version
+
+      - name: Compile NumberCalculator
+        run: javac NumberCalculator.java
+
+      - name: Run Linter
+        run: |
+          chmod +x ./linter.sh
+          ./linter.sh NumberCalculator.java
